@@ -27,7 +27,6 @@ zig-out/
 
 # IDE/Editor
 .idea/
-.vscode/
 *.swp
 *.swo
 *~
@@ -46,7 +45,6 @@ site/
 
 # Local development
 *.local
-.env
 .envrc
 
 # OS files
@@ -58,3 +56,5 @@ zigx/.zig-cache/
 zigx/zig-out/
 testproject/
 autotest/
+config.bat
+node_modules
