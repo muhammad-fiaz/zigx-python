@@ -11,11 +11,11 @@
 [![GitHub issues](https://img.shields.io/github/issues/muhammad-fiaz/zigx-python)](https://github.com/muhammad-fiaz/zigx-python/issues)
 [![GitHub pull requests](https://img.shields.io/github/issues-pr/muhammad-fiaz/zigx-python)](https://github.com/muhammad-fiaz/zigx-python/pulls)
 [![GitHub last commit](https://img.shields.io/github/last-commit/muhammad-fiaz/zigx-python)](https://github.com/muhammad-fiaz/zigx-python/commits/main)
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 *A maturin-like Python binding system implemented in pure Zig.*
 
 </div>
-
 
 ZigX makes it easy to create Python extensions using Zig, providing automatic ctypes-based bindings, type stub generation, GIL support, and cross-platform wheel building.
 
@@ -24,15 +24,15 @@ ZigX makes it easy to create Python extensions using Zig, providing automatic ct
 
 ## Features
 
-- 🚀 **Pure Zig Implementation** - No Python build dependencies beyond standard library
-- 📦 **Bootstrapped Wheels** - Pre-compiled binaries bundled for all platforms
-- 🔧 **Development Mode** - Hot-reload friendly `develop` command
-- 📝 **Type Stubs** - Automatic `.pyi` file generation for IDE support
-- 🔒 **GIL-Safe** - Automatic GIL release for ctypes calls (just like maturin/pyo3)
-- 🌐 **Cross-Platform** - Supports Linux (x86_64, aarch64), Windows (x86_64), and macOS (x86_64, arm64)
-- 🎯 **Automatic Export Detection** - No configuration needed, exports are detected from Zig source
-- ⚡ **uv Integration** - Works seamlessly with modern Python tooling
-- 💪 **No Zig Required** - Install and use without needing Zig compiler (binaries pre-built)
+- **Pure Zig Implementation** - No Python build dependencies beyond standard library
+- **Bootstrapped Wheels** - Pre-compiled binaries bundled for all platforms
+- **Development Mode** - Hot-reload friendly `develop` command
+- **Type Stubs** - Automatic `.pyi` file generation for IDE support
+- **GIL-Safe** - Automatic GIL release for ctypes calls (just like maturin/pyo3)
+- **Cross-Platform** - Supports Linux (x86_64, aarch64), Windows (x86_64), and macOS (x86_64, arm64)
+- **Automatic Export Detection** - No configuration needed, exports are detected from Zig source
+- **uv Integration** - Works seamlessly with modern Python tooling
+- **No Zig Required** - Install and use without needing Zig compiler (binaries pre-built)
 
 ## Installation
 
@@ -60,7 +60,7 @@ uv pip install -e .
 
 ## Documentation
 
-📚 **Full documentation is available at [muhammad-fiaz.github.io/zigx-python](https://muhammad-fiaz.github.io/zigx-python)**
+ **Full documentation is available at [muhammad-fiaz.github.io/zigx-python](https://muhammad-fiaz.github.io/zigx-python)**
 
 The documentation includes:
 - Getting started guide
@@ -82,7 +82,7 @@ myproject/
 ├── src/
 │   └── lib.zig          # Your Zig code with exported functions
 └── myproject/
-    └── __init__.py      # Python package (bindings generated on build)
+ └── __init__.py # Python package (bindings generated on build)
 ```
 
 ### Write Zig Code
@@ -93,26 +93,26 @@ const std = @import("std");
 
 /// Add two integers
 pub export fn add(a: i32, b: i32) i32 {
-    return a + b;
+ return a + b;
 }
 
 /// Multiply two floats
 pub export fn multiply(a: f64, b: f64) f64 {
-    return a * b;
+ return a * b;
 }
 
 /// Calculate fibonacci number
 pub export fn fibonacci(n: u32) u64 {
-    if (n <= 1) return n;
-    var a: u64 = 0;
-    var b: u64 = 1;
-    var i: u32 = 2;
-    while (i <= n) : (i += 1) {
-        const c = a + b;
-        a = b;
-        b = c;
-    }
-    return b;
+ if (n <= 1) return n;
+ var a: u64 = 0;
+ var b: u64 = 1;
+ var i: u32 = 2;
+ while (i <= n) : (i += 1) {
+ const c = a + b;
+ a = b;
+ b = c;
+ }
+ return b;
 }
 ```
 
@@ -167,16 +167,16 @@ import threading
 import myproject
 
 def compute():
-    # GIL is released during this call - other threads can run
-    result = myproject.heavy_computation(data)
-    return result
+ # GIL is released during this call - other threads can run
+ result = myproject.heavy_computation(data)
+ return result
 
 # Run computations in parallel
 threads = [threading.Thread(target=compute) for _ in range(4)]
 for t in threads:
-    t.start()
+ t.start()
 for t in threads:
-    t.join()
+ t.join()
 ```
 
 For explicit GIL control in Zig, you can use the zigx helpers:
@@ -185,13 +185,13 @@ For explicit GIL control in Zig, you can use the zigx helpers:
 const zigx = @import("zigx");
 
 pub export fn heavy_computation(data: [*]f64, len: usize) f64 {
-    // GIL is already released by ctypes
-    // Do heavy work without blocking Python
-    var sum: f64 = 0;
-    for (0..len) |i| {
-        sum += @sin(data[i]) * @cos(data[i]);
-    }
-    return sum;
+ // GIL is already released by ctypes
+ // Do heavy work without blocking Python
+ var sum: f64 = 0;
+ for (0..len) |i| {
+ sum += @sin(data[i]) * @cos(data[i]);
+ }
+ return sum;
 }
 ```
 
@@ -234,7 +234,7 @@ pub export fn heavy_computation(data: [*]f64, len: usize) f64 {
 ### Software Requirements
 
 - **Zig Compiler**: 0.14.0 or later (0.15.0+ recommended)
-  - Download from: https://ziglang.org/download/
+ - Download from: https://ziglang.org/download/
 - **Python**: 3.8 or later
 - **Build Tool**: uv (recommended) or pip or hatchling or poetry
 
@@ -265,7 +265,11 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## Links
 
-- 📚 [Documentation](https://muhammad-fiaz.github.io/zigx-python)
-- 🐛 [Issue Tracker](https://github.com/muhammad-fiaz/zigx-python/issues)
-- 📦 [PyPI Package](https://pypi.org/project/zigx/)
-- 💻 [Source Code](https://github.com/muhammad-fiaz/zigx-python)
+- [Documentation](https://muhammad-fiaz.github.io/zigx-python)
+- [Issue Tracker](https://github.com/muhammad-fiaz/zigx-python/issues)
+- [PyPI Package](https://pypi.org/project/zigx/)
+- [Source Code](https://github.com/muhammad-fiaz/zigx-python)
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
